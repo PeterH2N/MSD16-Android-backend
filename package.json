@@ -1,0 +1,42 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon --exec ts-node src/index.ts",
+    "migrate:dev": "prisma migrate dev --schema=src/prisma/schema.prisma",
+    "migrate:deploy": "prisma migrate deploy",
+    "seed": "ts-node src/prisma/seed.ts",
+    "generate": "prisma generate --schema=src/prisma/schema.prisma",
+    "clear-db": "prisma db push --force-reset --schema=src/prisma/schema.prisma",
+    "reset-db": "prisma migrate reset --schema=src/prisma/schema.prisma"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@prisma/client": "^6.16.2",
+    "@types/bcryptjs": "^2.4.6",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "firebase": "^12.7.0",
+    "firebase-admin": "^13.6.0",
+    "node-pg-migrate": "^8.0.3",
+    "pg": "^8.16.3",
+    "prisma": "^6.16.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.5.2",
+    "@types/pg": "^8.15.5",
+    "dotenv-cli": "^10.0.0",
+    "nodemon": "^3.1.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  }
+}

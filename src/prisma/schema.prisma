@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             Int             @id @default(autoincrement())
+  name           String
+  email          String          @unique
+  password       String
+  birthdate      DateTime
+  phone_number   String          @unique
+  groups         Group[]
+  user_sessions  User_Session[]
+  expense_shares Expense_Share[]
+  expenses_paid  Expense[]
+  friends        User[]          @relation("friends")
+  friend_of      User[]          @relation("friends")
+  FCM            String          @default("")
+  created_on     DateTime        @default(dbgenerated("NOW()"))
+}
+
+model User_Session {
+  user       User     @relation(fields: [user_id], references: [id])
+  user_id    Int
+  token      String   @id @unique
+  created_on DateTime @default(dbgenerated("NOW()"))
+
+  @@index([token])
+}
+
+model Group {
+  id         Int       @id @default(autoincrement())
+  name       String
+  members    User[]
+  created_on DateTime  @default(dbgenerated("NOW()"))
+  expenses   Expense[]
+}
+
+model Expense {
+  id             Int             @id @default(autoincrement())
+  paid_by_id     Int
+  paid_by_user   User            @relation(fields: [paid_by_id], references: [id])
+  group_id       Int
+  group          Group           @relation(fields: [group_id], references: [id])
+  description    String
+  expense_shares Expense_Share[]
+  hidden         Boolean         @default(false)
+  created_on     DateTime        @default(dbgenerated("NOW()"))
+}
+
+model Expense_Share {
+  expense_id Int
+  expense    Expense @relation(fields: [expense_id], references: [id])
+  user_id    Int
+  user       User    @relation(fields: [user_id], references: [id])
+  settled    Boolean @default(false)
+  amount     Decimal
+
+  @@id([expense_id, user_id])
+}

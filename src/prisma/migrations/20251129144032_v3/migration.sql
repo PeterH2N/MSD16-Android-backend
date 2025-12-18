@@ -1,0 +1,21 @@
+/*
+  Warnings:
+
+  - You are about to drop the column `hidden` on the `Expense_Share` table. All the data in the column will be lost.
+
+*/
+-- AlterTable
+ALTER TABLE "public"."Expense" ADD COLUMN     "hidden" BOOLEAN NOT NULL DEFAULT false,
+ALTER COLUMN "created_on" SET DEFAULT NOW();
+
+-- AlterTable
+ALTER TABLE "public"."Expense_Share" DROP COLUMN "hidden";
+
+-- AlterTable
+ALTER TABLE "public"."Group" ALTER COLUMN "created_on" SET DEFAULT NOW();
+
+-- AlterTable
+ALTER TABLE "public"."User" ALTER COLUMN "created_on" SET DEFAULT NOW();
+
+-- AlterTable
+ALTER TABLE "public"."User_Session" ALTER COLUMN "created_on" SET DEFAULT NOW();
